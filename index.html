@@ -55,11 +55,6 @@
   .contact .sep { color: var(--muted); }
   .photo { width: 220px; height: 220px; border-radius: 50%; overflow: hidden; background: var(--card); position: relative; justify-self: center; }
   .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .photo .ph {
-    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    color: var(--muted); font-size: 0.85rem; text-align: center; border: 2px dashed var(--rule); border-radius: 50%;
-  }
-  .photo .ph b { font-size: 2.4rem; font-weight: 300; color: var(--fg); line-height: 1.1; }
 
   /* Sections */
   section { margin-top: 52px; }
@@ -127,17 +122,15 @@
       </p>
       <p>I plan to apply to Ph.D. programs for Fall 2028.</p>
       <div class="contact">
-        <a href="mailto:jw.hwang@kaist.ac.kr">Email</a><span class="sep">/</span>
+        <span>jw.hwang [at] kaist.ac.kr</span><span class="sep">/</span>
         <a href="cv.pdf" target="_blank" rel="noopener">CV</a><span class="sep">/</span>
-        <a href="https://www.linkedin.com/in/jinwoong-hwang/" target="_blank" rel="noopener">LinkedIn</a><span class="sep">/</span>
-        <a href="https://github.com/hwang-jinwoong" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/jinwoong-hwang/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
 
-    <!-- Put a square photo named photo.png next to this file. Until then, the placeholder shows. -->
+    <!-- Square photo named photo.png next to this file. -->
     <div class="photo">
-      <img src="photo.png" alt="Photo of Jinwoong Hwang" onerror="this.remove()">
-      <div class="ph" aria-hidden="true"><b>JH</b>photo.png</div>
+      <img src="photo.png" alt="Photo of Jinwoong Hwang">
     </div>
   </div>
 
