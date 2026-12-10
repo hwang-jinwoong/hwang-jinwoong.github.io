@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jinwoong Hwang | KAIST</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231772d0%27/%3E%3Ctext x=%2732%27 y=%2743%27 font-family=%27Arial,sans-serif%27 font-size=%2730%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3EJH%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Jinwoong Hwang, M.S. student at KAIST working on hardware-software co-design for low-bit AI inference and efficient physical AI.">
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1f2328;
+    --muted: #61676e;
+    --accent: #1772d0;
+    --accent-hover: #f09228;
+    --rule: #e6e8eb;
+    --card: #f6f8fa;
+    --fig-a: #1772d0;
+    --fig-b: #9cc3ee;
+    --fig-c: #dbe8f7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --fg: #e6e8eb;
+      --muted: #9aa1a9;
+      --accent: #6aa8f0;
+      --accent-hover: #f5a650;
+      --rule: #262a30;
+      --card: #1a1d22;
+      --fig-a: #6aa8f0;
+      --fig-b: #3b5f8c;
+      --fig-c: #22344d;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 15.5px/1.65 "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 20px 72px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-hover); }
+  strong { font-weight: 700; }
+
+  /* Intro */
+  .intro { display: grid; grid-template-columns: 1fr 220px; gap: 40px; align-items: center; }
+  .intro h1 { font-size: 2.1rem; font-weight: 400; margin: 0 0 16px; text-align: center; letter-spacing: 0.01em; }
+  .intro p { margin: 0 0 12px; }
+  .contact { text-align: center; margin-top: 18px; }
+  .contact a { margin: 0 4px; }
+  .contact .sep { color: var(--muted); }
+  .photo { width: 220px; height: 220px; border-radius: 50%; overflow: hidden; background: var(--card); position: relative; justify-self: center; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo .ph {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 0.85rem; text-align: center; border: 2px dashed var(--rule); border-radius: 50%;
+  }
+  .photo .ph b { font-size: 2.4rem; font-weight: 300; color: var(--fg); line-height: 1.1; }
+
+  /* Sections */
+  section { margin-top: 52px; }
+  h2 { font-size: 1.35rem; font-weight: 400; margin: 0 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 22px; }
+  h3 { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 28px 0 10px; }
+
+  /* Research cards */
+  .paper { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 18px 0; align-items: start; }
+  .paper + .paper { border-top: 1px solid var(--rule); }
+  .fig { width: 180px; height: 120px; border-radius: 8px; background: var(--card); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .fig svg { width: 100%; height: 100%; }
+  .paper .title { font-size: 1.05rem; font-weight: 700; color: var(--fg); }
+  .paper .meta { color: var(--muted); font-size: 0.92rem; margin: 2px 0 8px; }
+  .paper .meta em { font-style: italic; }
+  .paper p { margin: 0; }
+  .badge { display: inline-block; font-size: 0.75rem; padding: 1px 8px; border-radius: 999px; background: var(--card); color: var(--muted); margin-left: 6px; vertical-align: 2px; }
+
+  .badge.now { background: var(--accent); color: var(--bg); }
+
+  /* Timeline */
+  .tl { display: grid; grid-template-columns: 170px 1fr; gap: 4px 16px; }
+  .tl .when { color: var(--muted); font-size: 0.92rem; white-space: nowrap; padding-top: 1px; font-variant-numeric: tabular-nums; }
+  .tl .what { margin-bottom: 12px; }
+  .tl .what .org { font-weight: 700; }
+  .tl .what .desc { color: var(--muted); font-size: 0.94rem; }
+
+  /* Two-column small sections */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+  .simple { list-style: none; margin: 0; padding: 0; }
+  .simple li { margin-bottom: 10px; }
+  .simple .desc { color: var(--muted); font-size: 0.92rem; display: block; }
+
+  footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.82rem; text-align: center; }
+
+  @media (max-width: 680px) {
+    main { padding: 32px 16px 56px; }
+    .intro { grid-template-columns: 1fr; gap: 20px; }
+    .photo { width: 160px; height: 160px; grid-row: 1; }
+    .paper { grid-template-columns: 1fr; gap: 12px; }
+    .fig { width: 100%; height: 140px; }
+    .tl { grid-template-columns: 1fr; gap: 0; }
+    .tl .what { margin-bottom: 16px; }
+    .cols { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- ================= Intro ================= -->
+  <div class="intro">
+    <div>
+      <h1>Jinwoong Hwang</h1>
+      <p>
+        I am an M.S. student in Electrical Engineering at <a href="https://www.kaist.ac.kr/en/" target="_blank" rel="noopener">KAIST</a>,
+        advised by <a href="https://sites.google.com/view/epiclab/" target="_blank" rel="noopener">Prof. Youngjoo Lee</a> in the EPIC Lab.
+        Since August 2026, I have been a visiting research scholar at the
+        <a href="https://ece.illinois.edu/" target="_blank" rel="noopener">University of Illinois Urbana-Champaign</a>.
+      </p>
+      <p>
+        I work on <strong>hardware–software co-design for low-bit AI inference</strong>, currently on LUT-based
+        accelerators that exploit bit-level sparsity. I am also interested in <strong>efficient inference for physical AI</strong>:
+        robot policies and world models that must run at batch size one on edge hardware under tight latency limits.
+      </p>
+      <p>I plan to apply to Ph.D. programs for Fall 2028.</p>
+      <div class="contact">
+        <a href="mailto:jw.hwang@kaist.ac.kr">Email</a><span class="sep">/</span>
+        <a href="cv.pdf" target="_blank" rel="noopener">CV</a><span class="sep">/</span>
+        <a href="https://www.linkedin.com/in/jinwoong-hwang/" target="_blank" rel="noopener">LinkedIn</a><span class="sep">/</span>
+        <a href="https://github.com/hwang-jinwoong" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <!-- Put a square photo named photo.png next to this file. Until then, the placeholder shows. -->
+    <div class="photo">
+      <img src="photo.png" alt="Photo of Jinwoong Hwang" onerror="this.remove()">
+      <div class="ph" aria-hidden="true"><b>JH</b>photo.png</div>
+    </div>
+  </div>
+
+  <!-- ================= Research ================= -->
+  <section id="research">
+    <h2>Research</h2>
+
+    <div class="paper">
+      <div class="fig" aria-hidden="true">
+        <!-- LUT GEMM: weight bit-plane bits index a LUT of precomputed activation sums -->
+        <svg viewBox="0 0 180 120">
+          <g font-family="sans-serif" fill="var(--muted)">
+            <text x="30" y="14" font-size="8" text-anchor="middle">weight bits</text>
+            <text x="107" y="14" font-size="8" text-anchor="middle">LUT</text>
+          </g>
+          <!-- bit-planes -->
+          <rect x="10" y="22" width="40" height="11" rx="2" fill="var(--fig-a)"/>
+          <rect x="10" y="37" width="40" height="11" rx="2" fill="var(--fig-a)"/>
+          <rect x="10" y="52" width="40" height="11" rx="2" fill="var(--fig-a)" opacity="0.75"/>
+          <rect x="10" y="67" width="40" height="11" rx="2" fill="var(--fig-b)"/>
+          <rect x="10" y="82" width="40" height="11" rx="2" fill="var(--fig-b)"/>
+          <text x="30" y="31" font-family="monospace" font-size="8" fill="#fff" text-anchor="middle">1 0 1</text>
+          <!-- index arrow -->
+          <path d="M51 27.5 C61 27.5 62 50 74 50" stroke="var(--muted)" stroke-width="1.3" fill="none" marker-end="url(#ah1)"/>
+          <defs><marker id="ah1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="var(--muted)"/></marker></defs>
+          <!-- LUT table: entries are precomputed sums of activations x1..x3 -->
+          <g font-size="7" fill="var(--fg)">
+            <rect x="76" y="20" width="62" height="80" rx="3" fill="var(--bg)" stroke="var(--fig-b)"/>
+            <rect x="76" y="45" width="62" height="10" fill="var(--fig-c)" stroke="var(--fig-a)"/>
+            <g font-family="monospace">
+              <text x="80" y="28">000</text><text x="80" y="38">001</text>
+              <text x="80" y="53" font-weight="700">101</text>
+              <text x="80" y="68">110</text><text x="80" y="78">111</text>
+              <text x="80" y="92" fill="var(--muted)">…</text>
+            </g>
+            <g font-family="sans-serif">
+              <text x="98" y="28" fill="var(--muted)">0</text>
+              <text x="98" y="38">x₃</text>
+              <text x="98" y="53" font-weight="700" fill="var(--fig-a)">x₁+x₃</text>
+              <text x="98" y="68">x₁+x₂</text>
+              <text x="98" y="78">x₁+x₂+x₃</text>
+            </g>
+          </g>
+          <!-- accumulate -->
+          <path d="M139 50 H151" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#ah1)"/>
+          <circle cx="163" cy="50" r="10" fill="var(--fig-a)"/>
+          <text x="163" y="54" font-family="sans-serif" font-size="12" fill="#fff" text-anchor="middle">+</text>
+          <text x="163" y="74" font-family="sans-serif" font-size="8" fill="var(--muted)" text-anchor="middle">acc</text>
+        </svg>
+      </div>
+      <div>
+        <div class="title">Bit-Level Sparsity for LUT-Based FP-INT Accelerators</div>
+        <div class="meta">EPIC Lab, KAIST &nbsp;·&nbsp; <em>In preparation</em></div>
+        <p>
+          Extending FIGLUT (HPCA 2025), I am exploring how LUT-based FP-INT GEMM accelerators can exploit
+          bit-level sparsity to reduce weight memory traffic and energy in low-bit LLM inference.
+        </p>
+      </div>
+    </div>
+
+    <div class="paper">
+      <div class="fig" aria-hidden="true">
+        <!-- Latency breakdown of a robot model on an edge GPU driving a robot arm -->
+        <svg viewBox="0 0 180 120">
+          <text x="14" y="18" font-family="sans-serif" font-size="8" fill="var(--muted)">where does the time go?</text>
+          <rect x="14" y="24" width="64" height="12" rx="2" fill="var(--fig-a)"/>
+          <rect x="79" y="24" width="52" height="12" fill="var(--fig-b)"/>
+          <rect x="132" y="24" width="34" height="12" rx="2" fill="var(--fig-c)" stroke="var(--fig-b)"/>
+          <g font-family="sans-serif" font-size="7" fill="var(--muted)" text-anchor="middle">
+            <text x="46" y="46">vision</text><text x="105" y="46">model</text><text x="149" y="46">action</text>
+          </g>
+          <rect x="22" y="64" width="38" height="38" rx="5" fill="var(--fig-c)" stroke="var(--fig-a)" stroke-width="1.5"/>
+          <g stroke="var(--fig-b)" stroke-width="1.5">
+            <path d="M30 60 v4 M41 60 v4 M52 60 v4 M30 102 v4 M41 102 v4 M52 102 v4"/>
+          </g>
+          <text x="41" y="86" font-family="sans-serif" font-size="8" fill="var(--fg)" text-anchor="middle">GPU</text>
+          <path d="M66 83 H92" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
+          <defs><marker id="ah" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="var(--muted)"/></marker></defs>
+          <g stroke="var(--fig-a)" stroke-width="5" stroke-linecap="round" fill="none"><path d="M118 104 L124 76 L150 62"/></g>
+          <circle cx="124" cy="76" r="4" fill="var(--bg)" stroke="var(--fig-a)" stroke-width="2"/>
+          <path d="M150 62 l8 -6 M150 62 l9 2" stroke="var(--fig-a)" stroke-width="3" stroke-linecap="round"/>
+          <rect x="106" y="104" width="26" height="6" rx="2" fill="var(--fig-b)"/>
+        </svg>
+      </div>
+      <div>
+        <div class="title">Efficient Robot Foundation Models on Edge Hardware</div>
+        <div class="meta">UIUC <span class="badge">Ongoing</span></div>
+        <p>
+          Researching where time and memory go when vision-language-action and world action models (e.g., π0.5, NVIDIA Cosmos Policy)
+          run on edge hardware, toward efficient inference for real-time robot control.
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================= Projects ================= -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="tl" style="margin-top:14px">
+      <div class="when">2026</div>
+      <div class="what"><span class="org">Clinical Outcome Prediction from Wearable Gait Signals</span>
+        <div class="desc">EPIC Lab, KAIST. Baseline deep learning models and evaluation pipelines.</div></div>
+
+      <div class="when">2025</div>
+      <div class="what"><span class="org">RISC-V SoC-based Image Processing Accelerator</span>
+        <div class="desc">Course project, KAIST. Memory-mapped accelerator on a RISC-V SoC over AMBA AHB, with DMA and line buffering; over 108× faster than software on FPGA.</div></div>
+    </div>
+  </section>
+
+  <!-- ================= Experience ================= -->
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <h3>Research</h3>
+    <div class="tl">
+      <div class="when">Aug. 2026 – Present</div>
+      <div class="what"><span class="org">University of Illinois Urbana-Champaign</span>, Visiting Research Scholar <span class="badge now">Current</span>
+        <div class="desc">AI Semiconductor System Architecture Program (IITP, Korea). Efficient inference for robot foundation models on edge GPUs.</div></div>
+
+      <div class="when">Sep. 2025 – Present</div>
+      <div class="what"><span class="org">EPIC Lab, KAIST</span>, M.S. Research Assistant <span class="badge now">Current</span>
+        <div class="desc">Advisor: Prof. Youngjoo Lee. Energy-efficient accelerators for low-precision inference.</div></div>
+
+      <div class="when">Mar. 2025 – Aug. 2025</div>
+      <div class="what"><span class="org">EPIC Lab, KAIST</span>, Undergraduate Research Intern
+        <div class="desc">Advisor: Prof. Youngjoo Lee. Systolic arrays, quantization, and sparsity-aware inference.</div></div>
+
+      <div class="when">Sep. 2024 – Feb. 2025</div>
+      <div class="what"><span class="org">CAMEL Lab, KAIST</span>, Undergraduate Research Intern
+        <div class="desc">Advisor: <a href="https://camelab.org/" target="_blank" rel="noopener">Prof. Myoungsoo Jung</a>. Computer architecture and memory systems for AI workloads.</div></div>
+
+      <div class="when">Dec. 2021 – Jun. 2022</div>
+      <div class="what"><span class="org">Urban Robotics Lab, KAIST</span>, Undergraduate Research Intern
+        <div class="desc">Advisor: <a href="https://urobot.kaist.ac.kr/" target="_blank" rel="noopener">Prof. Hyun Myung</a>. Robotics, ROS, SLAM, and 3D neural reconstruction.</div></div>
+    </div>
+
+    <h3>Industry &amp; Service</h3>
+    <div class="tl">
+      <div class="when">Mar. 2023 – Sep. 2024</div>
+      <div class="what"><span class="org">Defense Security Agency</span>, Military Service, Republic of Korea Army
+        <div class="desc">Software developer for internal web services.</div></div>
+
+      <div class="when">Sep. 2022 – Feb. 2023</div>
+      <div class="what"><span class="org">Samsung Electronics, Memory Business</span>, Co-op Intern
+        <div class="desc">Software Development Team. NAND Flash storage reliability analysis with ML-based signal analysis.</div></div>
+    </div>
+  </section>
+
+  <!-- ================= Teaching & Awards ================= -->
+  <section>
+    <div class="cols">
+      <div>
+        <h2>Teaching</h2>
+        <ul class="simple" style="margin-top:14px">
+          <li>EE303: Digital System Design<span class="desc">TA, KAIST, Spring 2026</span></li>
+          <li>EE305: Introduction to Electronics Design Lab.<span class="desc">TA, KAIST, Spring 2026</span></li>
+          <li>EE405: Electronics Design Lab<span class="desc">TA, KAIST, Fall 2025</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Honors</h2>
+        <ul class="simple" style="margin-top:14px">
+          <li>Defense Start-up Challenge, 2nd Prize<span class="desc">Ministry of National Defense, 2024</span></li>
+          <li>Army Startup Challenge, 4th Prize<span class="desc">Republic of Korea Army, 2024</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Education ================= -->
+  <section id="education">
+    <h2>Education</h2>
+    <div class="tl" style="margin-top:14px">
+      <div class="when">Sep. 2025 – Present</div>
+      <div class="what"><span class="org">KAIST</span>, M.S. in Electrical Engineering<div class="desc">GPA 4.00 / 4.3</div></div>
+      <div class="when">Mar. 2019 – Aug. 2025</div>
+      <div class="what"><span class="org">KAIST</span>, B.S. in Electrical Engineering, Minor in Computer Science<div class="desc">GPA 3.76 / 4.3 (Major 3.89 / 4.3), Cum Laude</div></div>
+      <div class="when">Graduated Feb. 2019</div>
+      <div class="what"><span class="org">Hansung Science High School</span>, Seoul<div class="desc">Selective public high school specializing in science and mathematics</div></div>
+    </div>
+  </section>
+
+  <footer>Last updated December 2026 · Design inspired by <a href="https://jonbarron.info" target="_blank" rel="noopener">Jon Barron's website</a></footer>
+</main>
+</body>
+</html>
