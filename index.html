@@ -51,7 +51,7 @@
   .intro h1 { font-size: 2.1rem; font-weight: 400; margin: 0 0 16px; text-align: center; letter-spacing: 0.01em; }
   .intro p { margin: 0 0 12px; }
   .contact { text-align: center; margin-top: 18px; }
-  .contact a { margin: 0 4px; }
+  .contact .sep { margin: 0 8px; }
   .contact .sep { color: var(--muted); }
   .photo { width: 220px; height: 220px; border-radius: 50%; overflow: hidden; background: var(--card); position: relative; justify-self: center; }
   .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -123,6 +123,7 @@
       <p>I plan to apply to Ph.D. programs for Fall 2028.</p>
       <div class="contact">
         <span>jw.hwang [at] kaist.ac.kr</span><span class="sep">/</span>
+        <span>jh183 [at] illinois.edu</span><span class="sep">/</span>
         <a href="cv.pdf" target="_blank" rel="noopener">CV</a><span class="sep">/</span>
         <a href="https://www.linkedin.com/in/jinwoong-hwang/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
@@ -185,8 +186,10 @@
         <div class="title">Bit-Level Sparsity for LUT-Based FP-INT Accelerators</div>
         <div class="meta">EPIC Lab, KAIST &nbsp;·&nbsp; <em>In preparation</em></div>
         <p>
-          Extending FIGLUT (HPCA 2025), I am exploring how LUT-based FP-INT GEMM accelerators can exploit
-          bit-level sparsity to reduce weight memory traffic and energy in low-bit LLM inference.
+          Extending FIGLUT (HPCA 2025), a LUT-based FP-INT GEMM accelerator that exploits bit-level sparsity
+          for low-bit LLM inference. On an 8-bit model, it reduces DRAM accesses for weights by 35%, cycle count by 1.4&times;,
+          and energy by 30% compared with FIGLUT, with only a 0.13% increase in perplexity and 3% area overhead.
+          Implemented and verified in RTL, with area and energy from logic synthesis and cycle count from RTL simulation.
         </p>
       </div>
     </div>
@@ -237,7 +240,7 @@
 
       <div class="when">2025</div>
       <div class="what"><span class="org">RISC-V SoC-based Image Processing Accelerator</span>
-        <div class="desc">Course project, KAIST. Memory-mapped accelerator on a RISC-V SoC over AMBA AHB, with DMA and line buffering; over 108× faster than software on FPGA.</div></div>
+        <div class="desc">KAIST. AMBA AHB accelerator on a RISC-V SoC with DMA and line buffering; 108× faster than software on FPGA.</div></div>
     </div>
   </section>
 
@@ -251,32 +254,28 @@
       <div class="what"><span class="org">University of Illinois Urbana-Champaign</span>, Visiting Research Scholar <span class="badge now">Current</span>
         <div class="desc">AI Semiconductor System Architecture Program (IITP, Korea). Efficient inference for robot foundation models on edge GPUs.</div></div>
 
-      <div class="when">Sep. 2025 – Present</div>
-      <div class="what"><span class="org">EPIC Lab, KAIST</span>, M.S. Research Assistant <span class="badge now">Current</span>
-        <div class="desc">Advisor: <a href="https://sites.google.com/view/epiclab/" target="_blank" rel="noopener">Prof. Youngjoo Lee</a>. Energy-efficient accelerators for low-precision inference.</div></div>
-
-      <div class="when">Mar. 2025 – Aug. 2025</div>
-      <div class="what"><span class="org">EPIC Lab, KAIST</span>, Undergraduate Research Intern
-        <div class="desc">Advisor: <a href="https://sites.google.com/view/epiclab/" target="_blank" rel="noopener">Prof. Youngjoo Lee</a>. Systolic arrays, quantization, and sparsity-aware inference.</div></div>
+      <div class="when">Mar. 2025 – Present</div>
+      <div class="what"><span class="org">EPIC Lab, KAIST</span>, Research Assistant <span class="badge now">Current</span>
+        <div class="desc">Advisor: <a href="https://sites.google.com/view/epiclab/" target="_blank" rel="noopener">Prof. Youngjoo Lee</a>. LUT-based FP-INT GEMM accelerator with bit-level sparsity for low-bit LLM inference. Joined as an undergraduate intern, studying systolic arrays, quantization, and sparsity-aware inference.</div></div>
 
       <div class="when">Sep. 2024 – Feb. 2025</div>
       <div class="what"><span class="org">CAMEL Lab, KAIST</span>, Undergraduate Research Intern
-        <div class="desc">Advisor: <a href="https://camelab.org/" target="_blank" rel="noopener">Prof. Myoungsoo Jung</a>. Computer architecture and memory systems for AI workloads.</div></div>
+        <div class="desc">Advisor: <a href="https://camelab.org/" target="_blank" rel="noopener">Prof. Myoungsoo Jung</a>. Computer architecture and memory systems for AI and data-intensive workloads.</div></div>
 
       <div class="when">Dec. 2021 – Jun. 2022</div>
       <div class="what"><span class="org">Urban Robotics Lab, KAIST</span>, Undergraduate Research Intern
-        <div class="desc">Advisor: <a href="https://urobot.kaist.ac.kr/" target="_blank" rel="noopener">Prof. Hyun Myung</a>. Robotics, ROS, SLAM, and 3D neural reconstruction.</div></div>
+        <div class="desc">Advisor: <a href="https://urobot.kaist.ac.kr/" target="_blank" rel="noopener">Prof. Hyun Myung</a>. Robotics, 3D vision, and SLAM; neural SLAM and 3D reconstruction baselines.</div></div>
     </div>
 
     <h3>Industry &amp; Service</h3>
     <div class="tl">
       <div class="when">Mar. 2023 – Sep. 2024</div>
       <div class="what"><span class="org">Defense Security Agency</span>, Military Service, Republic of Korea Army
-        <div class="desc">Software developer for internal web services.</div></div>
+        <div class="desc">Developed internal web services (eGovFramework, Node.js, Flask).</div></div>
 
       <div class="when">Sep. 2022 – Feb. 2023</div>
       <div class="what"><span class="org">Samsung Electronics, Memory Business</span>, Co-op Intern
-        <div class="desc">Software Development Team. NAND Flash storage reliability analysis with ML-based signal analysis.</div></div>
+        <div class="desc">Software Development Team. Applied ML to tune the parameters of NAND Flash reliability recovery schemes, and verified an internal web platform that manages firmware fixes for NAND Flash reliability issues, with 574 unit and E2E tests at 100% coverage.</div></div>
     </div>
   </section>
 
@@ -286,16 +285,16 @@
       <div>
         <h2>Teaching</h2>
         <ul class="simple" style="margin-top:14px">
-          <li>EE303: Digital System Design<span class="desc">TA, KAIST, Spring 2026</span></li>
-          <li>EE305: Introduction to Electronics Design Lab.<span class="desc">TA, KAIST, Spring 2026</span></li>
+          <li>EE303: Digital System Design<span class="desc">TA, KAIST, Spring 2026 · 200+ students</span></li>
+          <li>EE305: Introduction to Electronics Design Lab.<span class="desc">TA, KAIST, Spring 2026 · 150+ students</span></li>
           <li>EE405: Electronics Design Lab<span class="desc">TA, KAIST, Fall 2025</span></li>
         </ul>
       </div>
       <div>
         <h2>Honors</h2>
         <ul class="simple" style="margin-top:14px">
-          <li>Defense Startup Challenge, 2nd Prize<span class="desc">Ministry of National Defense, 2024</span></li>
-          <li>Army Startup Challenge, 4th Prize<span class="desc">Republic of Korea Army, 2024</span></li>
+          <li>Defense Startup Challenge, 2nd Prize<span class="desc">Ministry of National Defense, 2024. LLMx: a guardrail layer for enterprise LLM services against prompt injection, personal-information leakage, and toxic content.</span></li>
+          <li>Army Startup Challenge, 4th Prize<span class="desc">Republic of Korea Army, 2024. SkyAegis: a counter-drone UAV with target-specific jamming that spares friendly drones.</span></li>
         </ul>
       </div>
     </div>
